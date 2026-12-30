@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>You’re on the list — Ink Penguins</title>
+  <meta name="description" content="Your Ink Penguins whitelist entry has been received.">
+  <meta name="theme-color" content="#F4EBD8">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Entry received</span><span>Ink Penguins</span><span>Watch @Inkpenguins on X</span><span>Inkchain</span>
+      <span>Entry received</span><span>Ink Penguins</span><span>Watch @Inkpenguins on X</span><span>Inkchain</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Ink Penguins home">
+        <img src="/assets/logo.webp" width="400" height="400" alt="Ink Penguins logo" decoding="async" fetchpriority="high">
+        <b>INK PENGUINS</b>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/whitelist">Whitelist</a>
+        <a href="/checker">Checker</a>
+        <a class="nav-x" href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="wrap">
+      <section class="thanks" aria-labelledby="thanksTitle">
+        <img class="thanks-logo" src="/assets/logo.webp" width="400" height="400" alt="Ink Penguins badge" decoding="async">
+        <span class="kicker"><i></i> Whitelist entry received</span>
+        <h1 id="thanksTitle" style="margin-top:14px">You’re in the running.</h1>
+        <p>Your wallet is saved and your X quests are logged. Watch <b>@Inkpenguins</b> for the list, mint date and whitelist announcements.</p>
+        <div class="ticket" aria-label="Your entry">
+          <span id="ticketId">ENTRY</span>
+          <span id="ticketUser">@—</span>
+          <span id="ticketWallet">0x…</span>
+        </div>
+        <div class="thanks-actions">
+          <a class="btn primary" id="checkLink" href="/checker">Check my spot →</a>
+          <a class="btn" href="/whitelist">Submit another entry</a>
+          <a class="btn" href="/">Back home</a>
+        </div>
+        <p class="form-note" style="margin-top:18px">Keep your confirmation page. Never share your seed phrase — Ink Penguins will never ask for it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
+        <span>Ink Penguins</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/whitelist">Whitelist</a>
+        <a href="/checker">Checker</a>
+        <a href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+      <div class="footer-note">© <span data-year></span> Ink Penguins. Launching on Inkchain. Paste your wallet — never share a seed phrase.</div>
+    </div>
+  </footer>
+
+  <script>
+/* Ink Penguins site config — edit these values before launch. */
+window.INK_CONFIG = {
+  projectName: "Ink Penguins",
+  xHandle: "Inkpenguins",
+  // Paste the full pinned-post URL here, e.g. https://x.com/Inkpenguins/status/1234567890
+  pinnedPostUrl: "https://x.com/Inkpenguins",
+  // Google Apps Script backend: paste the Web app /exec URL here, e.g.
+  // "https://script.google.com/macros/s/AKfycb.../exec"
+  // Leave blank only when using the included Node server locally.
+  apiBase: "https://script.google.com/macros/s/AKfycbyBlIBpDg0YRaqU7C9BcgstiY09twwCkyqHAYur4zv6mZqt1tirL73kggFlXhBDPxkcQw/exec",
+  taskDelaySeconds: 5,
+  tasks: [
+    {
+      id: "follow",
+      title: "Follow @Inkpenguins",
+      description: "So you hear about the list first.",
+      action: "Follow"
+    },
+    {
+      id: "like",
+      title: "Like the pinned post",
+      description: "One tap on the pinned post.",
+      action: "Like"
+    },
+    {
+      id: "repost",
+      title: "Repost the pinned post",
+      description: "Spread the word. More penguins, better odds.",
+      action: "Repost"
+    },
+    {
+      id: "comment",
+      title: "Tag 2 friends in the comments",
+      description: "Pick two friends who should waddle in with you.",
+      action: "Tag"
+    }
+  ]
+};
+
+</script>
+  <script>
+/* Shared helpers for the Ink Penguins static site. */
+(function () {
+  const CFG = window.INK_CONFIG || {};
+  const API_BASE = (CFG.apiBase || "").replace(/\/$/, "");
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function api(path) {
+    if (!API_BASE) return path;
+    // Google Apps Script Web app: one /exec URL, routed with ?action=...
+    if (/\/exec(\?|$)/.test(API_BASE) || CFG.apiMode === "gas") {
+      const parts = String(path).split("?");
+      const route = parts[0];
+      const query = parts[1] || "";
+      const actionMap = {
+        "/api/whitelist": "submit",
+        "/api/check": "check",
+        "/api/stats": "stats",
+        "/api/admin/entries": "adminEntries",
+        "/api/admin/status": "adminStatus"
+      };
+      const action = actionMap[route] || route.replace(/^\//, "");
+      const sep = API_BASE.indexOf("?") === -1 ? "?" : "&";
+      return API_BASE + sep + "action=" + encodeURIComponent(action) + (query ? "&" + query : "");
+    }
+    return API_BASE + path;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function shortWallet(address) {
+    const a = String(address || "");
+    if (a.length < 12) return a;
+    return a.slice(0, 6) + "…" + a.slice(-4);
+  }
+
+  function normalizeUsername(raw) {
+    let value = String(raw || "").trim();
+    value = value.replace(/^(https?:\/\/)?(www\.)?(x|twitter)\.com\//i, "");
+    value = value.replace(/^@+/, "").split(/[/?#\s]/)[0];
+    return value;
+  }
+
+  function validWallet(raw) {
+    return /^0x[a-fA-F0-9]{40}$/.test(String(raw || "").trim());
+  }
+
+  function validUsername(raw) {
+    return /^[A-Za-z0-9_]{1,15}$/.test(normalizeUsername(raw));
+  }
+
+  function taskLink(task) {
+    const handle = CFG.xHandle || "Inkpenguins";
+    const pinned = CFG.pinnedPostUrl || ("https://x.com/" + handle);
+    const status = (pinned.match(/status\/(\d+)/) || [])[1];
+    const intent = "https://x.com/intent/";
+    if (task.id === "follow") return intent + "follow?screen_name=" + encodeURIComponent(handle);
+    if (task.id === "like") return status ? intent + "like?tweet_id=" + status : pinned;
+    if (task.id === "repost") return status ? intent + "retweet?tweet_id=" + status : pinned;
+    if (task.id === "comment") {
+      if (!status) return pinned;
+      const text = "Waddling in with @ and @ — @ " + handle + " 🐧";
+      return intent + "tweet?in_reply_to=" + status + "&text=" + encodeURIComponent(text);
+    }
+    return task.link || pinned;
+  }
+
+  // mobile nav
+  const toggle = $(".nav-toggle");
+  const links = $(".nav-links");
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$(".nav-links a").forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+  }
+
+  // live entry count
+  $$("[data-count]").forEach(async (el) => {
+    try {
+      const res = await fetch(api("/api/stats"));
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.total === "number") el.textContent = data.total.toLocaleString();
+    } catch (_) { /* leave the static number */ }
+  });
+
+  // footer year
+  $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  window.Ink = {
+    CFG, API_BASE, $, $$, api, escapeHtml, shortWallet, normalizeUsername,
+    validWallet, validUsername, taskLink
+  };
+})();
+
+</script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const wallet = params.get("wallet") || "";
+      const username = params.get("username") || "";
+      const id = params.get("id") || "ENTRY";
+      const $id = document.getElementById("ticketId");
+      const $user = document.getElementById("ticketUser");
+      const $wallet = document.getElementById("ticketWallet");
+      const $check = document.getElementById("checkLink");
+      $id.textContent = id;
+      $user.textContent = username ? "@" + username : "@—";
+      $wallet.textContent = window.Ink ? window.Ink.shortWallet(wallet) : (wallet ? wallet.slice(0, 6) + "…" + wallet.slice(-4) : "0x…");
+      if (wallet) $check.href = "/checker?wallet=" + encodeURIComponent(wallet);
+      else if (username) $check.href = "/checker?username=" + encodeURIComponent(username);
+    })();
+  </script>
+</body>
+</html>

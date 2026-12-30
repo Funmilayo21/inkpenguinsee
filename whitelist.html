@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Whitelist — Ink Penguins</title>
+  <meta name="description" content="Complete the Ink Penguins X quests, paste your Inkchain wallet and join the whitelist.">
+  <meta name="theme-color" content="#F4EBD8">
+  <meta property="og:title" content="Ink Penguins Whitelist">
+  <meta property="og:description" content="Do the X quests, paste your wallet, join the flock.">
+  <meta property="og:image" content="/assets/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Whitelist open</span><span>No wallet connection</span><span>Paste your wallet</span><span>5-second quest checks</span>
+      <span>Whitelist open</span><span>No wallet connection</span><span>Paste your wallet</span><span>5-second quest checks</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Ink Penguins home">
+        <img src="/assets/logo.webp" width="400" height="400" alt="Ink Penguins logo" decoding="async" fetchpriority="high">
+        <b>INK PENGUINS</b>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/whitelist" class="active">Whitelist</a>
+        <a href="/checker">Checker</a>
+        <a class="nav-x" href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="wrap">
+      <div class="page-title">
+        <div>
+          <span class="kicker"><i></i> Whitelist application</span>
+          <h1 style="margin-top:14px">Get on the list.</h1>
+          <p>Finish the X quests, paste your wallet and you’re in the running. No Connect Wallet button, no signing, no approvals.</p>
+        </div>
+        <a class="btn small" href="/checker">Already entered? Check your spot</a>
+      </div>
+
+      <div class="wl-grid">
+        <aside class="wl-side">
+          <img class="side-art" src="/assets/logo.webp" width="400" height="400" alt="Ink Penguins logo badge" decoding="async">
+          <div class="side-copy">
+            <h2>Your entry</h2>
+            <p>4 quests + 1 wallet. That’s the whole list.</p>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span id="progressLabel">0 of 4 quests done</span>
+              <span class="mono" id="progressPct">0%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <div class="side-note">
+            <b>No wallet connection.</b> Paste your EVM address below. We never ask for a seed phrase or a signature.
+          </div>
+        </aside>
+
+        <div class="wl-main">
+          <section class="panel" aria-labelledby="questsTitle">
+            <div class="panel-head">
+              <h2 id="questsTitle">X quests</h2>
+              <span class="pill" id="questPill">0 / 4 done</span>
+            </div>
+            <ol class="tasks" id="taskList"></ol>
+            <p class="form-note">Each quest opens on X, then checks itself off here after a 5-second timer. Keep the tab open until it counts down.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="walletTitle">
+            <div class="panel-head">
+              <h2 id="walletTitle">Drop your wallet</h2>
+              <span class="pill orange">Inkchain · EVM</span>
+            </div>
+            <form id="whitelistForm" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="wallet">Wallet address <small>EVM address for Inkchain</small></label>
+                  <div class="input-wrap" id="walletWrap">
+                    <input id="wallet" name="wallet" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0x…" maxlength="42" aria-describedby="walletHint">
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="username">Your X username <small>No @ needed</small></label>
+                  <div class="input-wrap" id="usernameWrap">
+                    <span class="prefix" aria-hidden="true">@</span>
+                    <input id="username" name="username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="username" aria-describedby="usernameHint">
+                  </div>
+                </div>
+              </div>
+              <p class="form-note" id="walletHint">Double-check the address. The whitelist will use exactly what you paste here.</p>
+              <p class="form-note" id="usernameHint" hidden>Enter the X account that completed the quests.</p>
+              <div class="form-actions">
+                <button class="btn primary" type="submit" id="submitBtn">Submit entry →</button>
+                <a class="btn" href="/checker">Check my spot</a>
+              </div>
+              <p class="form-msg" id="formMsg" role="alert" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
+        <span>Ink Penguins</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/whitelist">Whitelist</a>
+        <a href="/checker">Checker</a>
+        <a href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+      <div class="footer-note">© <span data-year></span> Ink Penguins. Launching on Inkchain. Paste your wallet — never share a seed phrase.</div>
+    </div>
+  </footer>
+
+  <script>
+/* Ink Penguins site config — edit these values before launch. */
+window.INK_CONFIG = {
+  projectName: "Ink Penguins",
+  xHandle: "Inkpenguins",
+  // Paste the full pinned-post URL here, e.g. https://x.com/Inkpenguins/status/1234567890
+  pinnedPostUrl: "https://x.com/Inkpenguins",
+  // Google Apps Script backend: paste the Web app /exec URL here, e.g.
+  // "https://script.google.com/macros/s/AKfycb.../exec"
+  // Leave blank only when using the included Node server locally.
+  apiBase: "https://script.google.com/macros/s/AKfycbyBlIBpDg0YRaqU7C9BcgstiY09twwCkyqHAYur4zv6mZqt1tirL73kggFlXhBDPxkcQw/exec",
+  taskDelaySeconds: 5,
+  tasks: [
+    {
+      id: "follow",
+      title: "Follow @Inkpenguins",
+      description: "So you hear about the list first.",
+      action: "Follow"
+    },
+    {
+      id: "like",
+      title: "Like the pinned post",
+      description: "One tap on the pinned post.",
+      action: "Like"
+    },
+    {
+      id: "repost",
+      title: "Repost the pinned post",
+      description: "Spread the word. More penguins, better odds.",
+      action: "Repost"
+    },
+    {
+      id: "comment",
+      title: "Tag 2 friends in the comments",
+      description: "Pick two friends who should waddle in with you.",
+      action: "Tag"
+    }
+  ]
+};
+
+</script>
+  <script>
+/* Shared helpers for the Ink Penguins static site. */
+(function () {
+  const CFG = window.INK_CONFIG || {};
+  const API_BASE = (CFG.apiBase || "").replace(/\/$/, "");
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function api(path) {
+    if (!API_BASE) return path;
+    // Google Apps Script Web app: one /exec URL, routed with ?action=...
+    if (/\/exec(\?|$)/.test(API_BASE) || CFG.apiMode === "gas") {
+      const parts = String(path).split("?");
+      const route = parts[0];
+      const query = parts[1] || "";
+      const actionMap = {
+        "/api/whitelist": "submit",
+        "/api/check": "check",
+        "/api/stats": "stats",
+        "/api/admin/entries": "adminEntries",
+        "/api/admin/status": "adminStatus"
+      };
+      const action = actionMap[route] || route.replace(/^\//, "");
+      const sep = API_BASE.indexOf("?") === -1 ? "?" : "&";
+      return API_BASE + sep + "action=" + encodeURIComponent(action) + (query ? "&" + query : "");
+    }
+    return API_BASE + path;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function shortWallet(address) {
+    const a = String(address || "");
+    if (a.length < 12) return a;
+    return a.slice(0, 6) + "…" + a.slice(-4);
+  }
+
+  function normalizeUsername(raw) {
+    let value = String(raw || "").trim();
+    value = value.replace(/^(https?:\/\/)?(www\.)?(x|twitter)\.com\//i, "");
+    value = value.replace(/^@+/, "").split(/[/?#\s]/)[0];
+    return value;
+  }
+
+  function validWallet(raw) {
+    return /^0x[a-fA-F0-9]{40}$/.test(String(raw || "").trim());
+  }
+
+  function validUsername(raw) {
+    return /^[A-Za-z0-9_]{1,15}$/.test(normalizeUsername(raw));
+  }
+
+  function taskLink(task) {
+    const handle = CFG.xHandle || "Inkpenguins";
+    const pinned = CFG.pinnedPostUrl || ("https://x.com/" + handle);
+    const status = (pinned.match(/status\/(\d+)/) || [])[1];
+    const intent = "https://x.com/intent/";
+    if (task.id === "follow") return intent + "follow?screen_name=" + encodeURIComponent(handle);
+    if (task.id === "like") return status ? intent + "like?tweet_id=" + status : pinned;
+    if (task.id === "repost") return status ? intent + "retweet?tweet_id=" + status : pinned;
+    if (task.id === "comment") {
+      if (!status) return pinned;
+      const text = "Waddling in with @ and @ — @ " + handle + " 🐧";
+      return intent + "tweet?in_reply_to=" + status + "&text=" + encodeURIComponent(text);
+    }
+    return task.link || pinned;
+  }
+
+  // mobile nav
+  const toggle = $(".nav-toggle");
+  const links = $(".nav-links");
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$(".nav-links a").forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
+  }
+
+  // live entry count
+  $$("[data-count]").forEach(async (el) => {
+    try {
+      const res = await fetch(api("/api/stats"));
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.total === "number") el.textContent = data.total.toLocaleString();
+    } catch (_) { /* leave the static number */ }
+  });
+
+  // footer year
+  $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  window.Ink = {
+    CFG, API_BASE, $, $$, api, escapeHtml, shortWallet, normalizeUsername,
+    validWallet, validUsername, taskLink
+  };
+})();
+
+</script>
+  <script>
+(function () {
+  const { CFG, $, api, escapeHtml, normalizeUsername, validWallet, validUsername, taskLink } = window.Ink;
+  const tasks = CFG.tasks || [];
+  const STORE_KEY = "inkpenguins:tasks:v1";
+  const DELAY = Math.max(1, Number(CFG.taskDelaySeconds) || 5);
+
+  const taskList = $("#taskList");
+  const form = $("#whitelistForm");
+  const walletInput = $("#wallet");
+  const usernameInput = $("#username");
+  const walletWrap = $("#walletWrap");
+  const usernameWrap = $("#usernameWrap");
+  const formMsg = $("#formMsg");
+  const submitBtn = $("#submitBtn");
+  const progressFill = $("#progressFill");
+  const progressBar = $("#progressBar");
+  const progressLabel = $("#progressLabel");
+  const progressPct = $("#progressPct");
+  const questPill = $("#questPill");
+
+  let done = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+    if (Array.isArray(saved)) done = new Set(saved.filter((id) => tasks.some((t) => t.id === id)));
+  } catch (_) { /* ignore corrupted storage */ }
+
+  const timers = new Map();
+
+  function saveDone() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify([...done])); } catch (_) {}
+  }
+
+  function setMessage(text, ok) {
+    formMsg.textContent = text || "";
+    formMsg.classList.toggle("ok", !!ok);
+  }
+
+  function renderTasks() {
+    taskList.innerHTML = tasks.map((task, index) => {
+      const isDone = done.has(task.id);
+      return `
+        <li class="task${isDone ? " done" : ""}" data-id="${escapeHtml(task.id)}">
+          <span class="task-check" aria-hidden="true">${isDone ? "✓" : index + 1}</span>
+          <div class="task-copy">
+            <h3>${escapeHtml(task.title)}</h3>
+            <p>${escapeHtml(task.description || "")}</p>
+          </div>
+          <a class="task-btn${isDone ? " done" : ""}" href="${escapeHtml(taskLink(task))}" target="_blank" rel="noopener" data-task="${escapeHtml(task.id)}">${isDone ? "Done ✓" : escapeHtml(task.action || "Open")}</a>
+        </li>`;
+    }).join("");
+
+    taskList.querySelectorAll(".task-btn").forEach((btn) => {
+      btn.addEventListener("click", () => startQuest(btn.dataset.task, btn));
+    });
+  }
+
+  function startQuest(id, btn) {
+    if (done.has(id) || timers.has(id)) return;
+    const task = tasks.find((t) => t.id === id);
+    if (!task) return;
+    const end = Date.now() + DELAY * 1000;
+    btn.classList.add("counting");
+    const tick = () => {
+      const remaining = Math.ceil((end - Date.now()) / 1000);
+      if (remaining > 0) {
+        btn.textContent = remaining + "s";
+        return;
+      }
+      clearInterval(timers.get(id));
+      timers.delete(id);
+      done.add(id);
+      saveDone();
+      renderTasks();
+      paintProgress();
+      setMessage("");
+      const fresh = taskList.querySelector(`[data-task="${CSS.escape(id)}"]`);
+      if (fresh) {
+        fresh.classList.remove("counting");
+        fresh.classList.add("done");
+        fresh.textContent = "Done ✓";
+        fresh.closest(".task").classList.add("done");
+        fresh.closest(".task").querySelector(".task-check").textContent = "✓";
+      }
+    };
+    timers.set(id, setInterval(tick, 250));
+    tick();
+  }
+
+  function paintProgress() {
+    const doneCount = tasks.filter((t) => done.has(t.id)).length;
+    const walletOk = validWallet(walletInput.value);
+    const totalSteps = tasks.length + 1;
+    const stepsDone = doneCount + (walletOk ? 1 : 0);
+    const pct = Math.round((stepsDone / totalSteps) * 100);
+
+    progressFill.style.width = pct + "%";
+    progressBar.setAttribute("aria-valuenow", String(pct));
+    progressPct.textContent = pct + "%";
+    questPill.textContent = `${doneCount} / ${tasks.length} done`;
+    questPill.classList.toggle("orange", doneCount === tasks.length);
+
+    if (doneCount < tasks.length) {
+      progressLabel.textContent = `${doneCount} of ${tasks.length} quests done`;
+    } else if (!walletOk) {
+      progressLabel.textContent = "Quests done. Add your wallet.";
+    } else {
+      progressLabel.textContent = "Ready to submit.";
+    }
+    submitBtn.disabled = false;
+  }
+
+  function clearErrors() {
+    walletWrap.classList.remove("bad");
+    usernameWrap.classList.remove("bad");
+    setMessage("");
+  }
+
+  walletInput.addEventListener("input", () => {
+    walletWrap.classList.remove("bad");
+    setMessage("");
+    paintProgress();
+  });
+  usernameInput.addEventListener("input", () => {
+    usernameWrap.classList.remove("bad");
+    setMessage("");
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearErrors();
+
+    const wallet = walletInput.value.trim();
+    const username = normalizeUsername(usernameInput.value);
+    const missing = tasks.find((t) => !done.has(t.id));
+
+    if (timers.size) {
+      setMessage("Almost there — wait for the countdown to finish.");
+      return;
+    }
+    if (missing) {
+      setMessage(`You still need to: ${missing.title}.`);
+      return;
+    }
+    if (!validWallet(wallet)) {
+      walletWrap.classList.add("bad");
+      setMessage("Enter a valid EVM wallet address starting with 0x (42 characters).");
+      walletInput.focus();
+      return;
+    }
+    if (!validUsername(username)) {
+      usernameWrap.classList.add("bad");
+      setMessage("Enter a valid X username (letters, numbers and underscores, up to 15 characters).");
+      usernameInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    try {
+      const res = await fetch(api("/api/whitelist"), {
+        method: "POST",
+        headers: { "content-type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ wallet, username, tasks: tasks.filter((t) => done.has(t.id)).map((t) => t.id) })
+      });
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (!res.ok || data.error) {
+        if (data.field === "wallet") walletWrap.classList.add("bad");
+        if (data.field === "username") usernameWrap.classList.add("bad");
+        setMessage(data.error || "Something went wrong. Please try again.");
+        return;
+      }
+      const params = new URLSearchParams({
+        wallet,
+        username: data.username || username,
+        id: data.id || ""
+      });
+      window.location.href = "/thankyou?" + params.toString();
+    } catch (err) {
+      console.error(err);
+      setMessage("Could not reach the whitelist server. Check your connection and try again.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit entry →";
+    }
+  });
+
+  renderTasks();
+  paintProgress();
+})();
+
+</script>
+</body>
+</html>
